@@ -106,15 +106,15 @@ Caso o equipamento permaneça desligado no inverno, o consumo poderá ser menor.
 </div>
 
 <script>
-function calcular(){
+document.querySelector("button").addEventListener("click", function(){
 
-let c = +document.getElementById('c').value;
-let l = +document.getElementById('l').value;
-let p = +document.getElementById('p').value;
-let td = +document.getElementById('td').value;
-let ta = +document.getElementById('ta').value;
-let capa = +document.getElementById('capa').value;
-let borda = +document.getElementById('borda').value;
+let c = Number(document.getElementById('c').value);
+let l = Number(document.getElementById('l').value);
+let p = Number(document.getElementById('p').value);
+let td = Number(document.getElementById('td').value);
+let ta = Number(document.getElementById('ta').value);
+let capa = Number(document.getElementById('capa').value);
+let borda = Number(document.getElementById('borda').value);
 
 if(!c || !l || !p){
 alert("Preencha todas as dimensões.");
@@ -137,6 +137,9 @@ let custo = consumo * 6 * 30 * 0.9;
 document.getElementById('resultado').innerHTML =
 "Volume: " + volume.toFixed(1) + " m³<br>" +
 "Potência necessária: " + potencia.toFixed(1) + " kW<br>" +
-"<span class='highlight'>Modelo recomendado: " + modelo + "</span><br>" +
+"<b>Modelo recomendado: " + modelo + "</b><br>" +
 "Consumo estimado: " + consumo.toFixed(1) + " kW/h<br>" +
-"<span class='highlight'>C
+"<b>Custo mensal: R$ " + custo.toFixed(2) + "</b>";
+
+});
+</script>
