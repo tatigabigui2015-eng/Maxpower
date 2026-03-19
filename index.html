@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maxpower - Dimensionamento</title>
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#0f172a,#1e3a8a);
+  margin:0;
+  color:#fff;
+}
+.container{
+  max-width:420px;
+  margin:20px auto;
+  background:#fff;
+  color:#000;
+  padding:20px;
+  border-radius:16px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+.logo{
+  text-align:center;
+  margin-bottom:10px;
+}
+.logo img{
+  max-width:180px;
+}
+h2{
+  text-align:center;
+}
+input,select,button{
+  width:100%;
+  margin-top:10px;
+  padding:12px;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+button{
+  background:#1e3a8a;
+  color:#fff;
+  font-weight:bold;
+  border:none;
+}
+button:hover{
+  background:#2563eb;
+}
+.result{
+  margin-top:20px;
+  padding:15px;
+  background:#f1f5f9;
+  border-radius:10px;
+}
+.highlight{
+  color:#1e3a8a;
+  font-weight:bold;
+}
+.note{
+  font-size:12px;
+  margin-top:10px;
+  color:#444;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">
+<img src="logo.jpg" alt="Maxpower">
+</div>
+
+<h2>Dimensionamento de Bomba de Calor</h2>
+
+<input type="number" id="c" placeholder="Comprimento (m)">
+<input type="number" id="l" placeholder="Largura (m)">
+<input type="number" id="p" placeholder="Profundidade (m)">
+
+<input type="number" id="td" placeholder="Temperatura desejada (°C)">
+<input type="number" id="ta" placeholder="Temperatura ambiente (°C)">
+
+<select id="capa">
+<option value="1">Com capa térmica</option>
+<option value="1.2">Sem capa térmica</option>
+</select>
+
+<select id="borda">
+<option value="1">Piscina comum</option>
+<option value="1.15">Borda infinita</option>
+</select>
+
+<button onclick="calcular()">Calcular Dimensionamento</button>
+
+<div class="result" id="resultado"></div>
+
+<div class="note">
+O custo estimado refere-se à média anual considerando funcionamento em todas as estações. 
+Caso o equipamento permaneça desligado no inverno, o consumo poderá ser menor.
+</div>
+
+</div>
+
+<script>
+function calcular(){
+
+let c = +document.getElementById('c').value;
+let l = +document.getElementById('l').value;
+let p = +document.getElementById('p').value;
+let td = +document.getElementById('td').value;
+let ta = +document.getElementById('ta').value;
+let capa = +document.getElementById('capa').value;
+let borda = +document.getElementById('borda').value;
+
+if(!c || !l || !p){
+alert("Preencha todas as dimensões.");
+return;
+}
+
+let volume = c*l*p;
+let deltaT = Math.max(0, td-ta);
+
+let potencia = volume * 1.2 * capa * borda * (1 + deltaT*0.02);
+
+let modelo = "MAX24";
+if(potencia > 24) modelo = "MAX40";
+if(potencia > 40) modelo = "MAX70";
+if(potencia > 70) modelo = "MAX100";
+
+let consumo = potencia / 12;
+let custo = consumo * 6 * 30 * 0.9;
+
+document.getElementById('resultado').innerHTML =
+"Volume: " + volume.toFixed(1) + " m³<br>" +
+"Potência necessária: " + potencia.toFixed(1) + " kW<br>" +
+"<span class='highlight'>Modelo recomendado: " + modelo + "</span><br>" +
+"Consumo estimado: " + consumo.toFixed(1) + " kW/h<br>" +
+"<span class='highlight'>C
